@@ -1,0 +1,36 @@
+{% extends 'restaurant/base.html' %}
+
+{% block title %}Блюда{% endblock %}
+
+{% block content %}
+<h2>🍽️ Меню блюд</h2>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Название</th>
+            <th>Код</th>
+            <th>Повар</th>
+            <th>Состав</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for dish in dishes %}
+        <tr>
+            <td>{{ dish.name }}</td>
+            <td><code>{{ dish.code }}</code></td>
+            <td>{{ dish.chef.full_name }}</td>
+            <td>
+                {% for di in dish.dishingredient_set.all %}
+                    {{ di.ingredient.name }}: {{ di.amount }}{{ di.ingredient.unit }}{% if not forloop.last %}, {% endif %}
+                {% endfor %}
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="4" class="text-center">Нет блюд</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

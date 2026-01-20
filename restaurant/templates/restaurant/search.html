@@ -1,0 +1,51 @@
+{% extends 'restaurant/base.html' %}
+
+{% block title %}Поиск{% endblock %}
+
+{% block content %}
+<h2>🔍 Поиск: "{{ query }}"</h2>
+
+{% if query %}
+    {% if results.employees %}
+    <h4 class="mt-4">👨‍🍳 Сотрудники:</h4>
+    <ul class="list-group">
+        {% for emp in results.employees %}
+        <li class="list-group-item">{{ emp.full_name }} - {{ emp.position }}</li>
+        {% endfor %}
+    </ul>
+    {% endif %}
+    
+    {% if results.dishes %}
+    <h4 class="mt-4">🍽️ Блюда:</h4>
+    <ul class="list-group">
+        {% for dish in results.dishes %}
+        <li class="list-group-item">{{ dish.name }} ({{ dish.code }})</li>
+        {% endfor %}
+    </ul>
+    {% endif %}
+    
+    {% if results.ingredients %}
+    <h4 class="mt-4">📦 Ингредиенты:</h4>
+    <ul class="list-group">
+        {% for ing in results.ingredients %}
+        <li class="list-group-item">{{ ing.name }} - {{ ing.current_stock }} {{ ing.unit }}</li>
+        {% endfor %}
+    </ul>
+    {% endif %}
+    
+    {% if results.orders %}
+    <h4 class="mt-4">📋 Заказы:</h4>
+    <ul class="list-group">
+        {% for order in results.orders %}
+        <li class="list-group-item">Заказ #{{ order.id }} - Стол {{ order.table.table_number }}</li>
+        {% endfor %}
+    </ul>
+    {% endif %}
+    
+    {% if not results.employees and not results.dishes and not results.ingredients and not results.orders %}
+    <div class="alert alert-info mt-4">Ничего не найдено</div>
+    {% endif %}
+{% else %}
+    <div class="alert alert-warning">Введите поисковый запрос</div>
+{% endif %}
+{% endblock %}

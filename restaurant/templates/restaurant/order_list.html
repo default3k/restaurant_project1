@@ -1,0 +1,48 @@
+{% extends 'restaurant/base.html' %}
+
+{% block title %}Заказы{% endblock %}
+
+{% block content %}
+<h2>📋 Заказы</h2>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>№</th>
+            <th>Стол</th>
+            <th>Официант</th>
+            <th>Дата</th>
+            <th>Статус</th>
+            <th>Сумма</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for order in orders %}
+        <tr>
+            <td>#{{ order.id }}</td>
+            <td>Стол {{ order.table.table_number }}</td>
+            <td>{{ order.waiter.full_name }}</td>
+            <td>{{ order.order_date|date:"d.m.Y H:i" }}</td>
+            <td>
+                {% if order.status == 'new' %}
+                    <span class="badge bg-primary">Новый</span>
+                {% elif order.status == 'cooking' %}
+                    <span class="badge bg-warning">Готовится</span>
+                {% elif order.status == 'ready' %}
+                    <span class="badge bg-success">Готов</span>
+                {% else %}
+                    <span class="badge bg-secondary">Оплачен</span>
+                {% endif %}
+            </td>
+            <td>{{ order.total_price }} ₽</td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="6" class="text-center">Нет заказов</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<a href="{% url 'create_order' %}" class="btn btn-success">➕ Новый заказ</a>
+{% endblock %}

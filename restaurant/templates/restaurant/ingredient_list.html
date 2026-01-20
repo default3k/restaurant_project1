@@ -1,0 +1,47 @@
+{% extends 'restaurant/base.html' %}
+
+{% block title %}Склад{% endblock %}
+
+{% block content %}
+<h2>📦 Склад ингредиентов</h2>
+
+{% if low_stock %}
+<div class="alert alert-warning">
+    <h5>⚠️ Внимание! Мало осталось:</h5>
+    <ul>
+        {% for ing in low_stock %}
+        <li>{{ ing.name }}: {{ ing.current_stock }} {{ ing.unit }} (мин: {{ ing.min_required }} {{ ing.unit }})</li>
+        {% endfor %}
+    </ul>
+</div>
+{% endif %}
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Ингредиент</th>
+            <th>Код</th>
+            <th>Остаток</th>
+            <th>Мин. запас</th>
+            <th>Цена</th>
+            <th>Поставщик</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for ing in ingredients %}
+        <tr class="{% if ing.current_stock < ing.min_required %}table-danger{% endif %}">
+            <td>{{ ing.name }}</td>
+            <td><code>{{ ing.code }}</code></td>
+            <td>{{ ing.current_stock }} {{ ing.unit }}</td>
+            <td>{{ ing.min_required }} {{ ing.unit }}</td>
+            <td>{{ ing.price_per_unit }} ₽</td>
+            <td>{{ ing.supplier.name }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="6" class="text-center">Нет ингредиентов</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

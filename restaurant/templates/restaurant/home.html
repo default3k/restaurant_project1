@@ -1,0 +1,57 @@
+{% extends 'restaurant/base.html' %}
+
+{% block title %}Главная{% endblock %}
+
+{% block content %}
+<div class="text-center">
+    <h1 class="display-4 mb-4">Система управления рестораном</h1>
+    
+    <div class="row mt-5">
+        <div class="col-md-3 mb-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5 class="card-title">👨‍🍳 Сотрудники</h5>
+                    <p class="card-text">Управление поварами и официантами</p>
+                    <a href="{% url 'employee_list' %}" class="btn btn-primary">Перейти</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-3 mb-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5 class="card-title">🍽️ Блюда</h5>
+                    <p class="card-text">Меню и состав блюд</p>
+                    <a href="{% url 'dish_list' %}" class="btn btn-primary">Перейти</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-3 mb-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5 class="card-title">📦 Склад</h5>
+                    <p class="card-text">Учет ингредиентов и запасов</p>
+                    <a href="{% url 'ingredient_list' %}" class="btn btn-primary">Перейти</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-3 mb-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5 class="card-title">📋 Заказы</h5>
+                    <p class="card-text">Создание и управление заказами</p>
+                    <a href="{% url 'order_list' %}" class="btn btn-primary">Перейти</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="mt-5">
+        <h3>Быстрые действия</h3>
+        <a href="{% url 'create_order' %}" class="btn btn-success btn-lg m-2">➕ Создать заказ</a>
+        <a href="/admin" class="btn btn-secondary btn-lg m-2">⚙️ Админ-панель</a>
+    </div>
+</div>
+{% endblock %}
